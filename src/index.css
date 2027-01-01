@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+/* Fonte externa omitida: ver direitos no README. */
+/* Fonte externa omitida: ver direitos no README. */
+/* Fonte externa omitida: ver direitos no README. */
+/* Fonte externa omitida: ver direitos no README. */
+/* Fonte externa omitida: ver direitos no README. */
+
+/*
+  Identidade visual Portal de Creators (Portal de Creators-quiz/DESIGN.md, extraída da loja com design-md e
+  conferida na loja real: cabeçalho #456578, Montserrat, campos 16px com raio 10px).
+  Arquétipo: limpo, arredondado, sombras suaves, premium.
+*/
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-brand: #456578;
+  --color-brand-2: #37505f;
+  --color-brand-3: #22333d;
+  --color-brand-50: #eef3f6;
+  --color-brand-100: #dbe5eb;
+
+  --color-accent: #fdbcae;
+  --color-accent-2: #f5a894;
+  --color-accent-ink: #b5573f;
+  --color-accent-50: #fff4f1;
+
+  --color-ink: #20303a;
+  --color-muted: #728591;
+  --color-faint: #9aa9b2;
+  --color-surface: #f5f8f9;
+  --color-line: #e6ebee;
+  --color-white: #ffffff;
+
+  --color-success: #27ae60;
+  --color-success-50: #e9f7ef;
+  --color-warning: #a86b0c;
+  --color-warning-50: #fdf3de;
+  --color-danger: #c0392b;
+  --color-danger-50: #fcebe9;
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 4px 14px rgb(34 51 61 / 0.07);
+  --shadow-card: 0 10px 30px rgb(34 51 61 / 0.1);
+  --shadow-brand: 0 8px 20px rgb(69 101 120 / 0.28);
+}
+
+/* Escala tipográfica fixa (mobile primeiro). Nada abaixo de 12px. */
+@utility text-display { font-size: 1.75rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+@utility text-title { font-size: 1.375rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+@utility text-section { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
+@utility text-body { font-size: 0.9375rem; line-height: 1.45; }
+@utility text-caption { font-size: 0.8125rem; line-height: 1.4; }
+@utility text-micro { font-size: 0.75rem; line-height: 1.35; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Área segura do iPhone (entalhe e barra de gesto) */
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Esqueleto "em modelagem": aparece, mas não funciona */
+.modelagem {
+  position: relative;
+  border: 1.5px dashed var(--color-accent-2);
+  background-image: repeating-linear-gradient(-45deg, rgb(253 188 174 / 0.12) 0 10px, transparent 10px 20px);
+}
+.modelagem :is(button, input, select, textarea, a) {
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * { animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise > *:nth-child(2) { animation-delay: 0.04s; }
+  .rise > *:nth-child(3) { animation-delay: 0.08s; }
+  .rise > *:nth-child(n + 4) { animation-delay: 0.12s; }
+}
+
+/* rolagem horizontal sem barra (chips, abas) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+input,
+select,
+textarea {
+  color-scheme: light;
+  font-size: 1rem; /* 16px: iOS não dá zoom ao focar */
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

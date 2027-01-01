@@ -1,0 +1,20 @@
+{
+  "name": "Portal de Creators",
+  "short_name": "Creators",
+  "description": "Portal de organização de parcerias com creators.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1B22",
+  "theme_color": "#0F1B22",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

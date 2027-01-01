@@ -1,0 +1,13 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+!.env.example
+
+.vercel
+.env*
+supabase/.temp/
+
+# Artefato TypeScript local previamente identificado (somente este caminho)
+/tsconfig.tsbuildinfo
